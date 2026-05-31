@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>reine de beauté  ✨</title>
+  <!-- خطوط عربية فاخرة -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi+Fun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0a;
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية النجوم والقلوب المتحركة */
+    .stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0.3; transform: scale(0.9); }
+    }
+
+    /* الورود المتساقطة */
+    .falling-petal {
+      position: fixed;
+      top: -10%;
+      z-index: 2;
+      pointer-events: none;
+      animation: fall linear infinite;
+      opacity: 0.7;
+      font-size: 24px;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      80% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* البطاقة الرئيسية */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(20, 20, 30, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 60px 60px 80px 80px;
+      padding: 2.5rem 2rem 3rem;
+      max-width: 460px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,215,0,0.25), 0 0 80px rgba(255,192,203,0.4);
+      border: 1px solid rgba(255,255,255,0.25);
+      animation: floatCard 6s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* إطار الصورة الذهبي */
+    .image-frame {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 1.8rem;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ffd700, #ffb6c1, #ffd700, #ff69b4);
+      background-size: 400% 400%;
+      animation: rotateGradient 4s ease infinite;
+      padding: 6px;
+      box-shadow: 0 0 40px rgba(255,215,0,0.7), 0 0 80px rgba(255,105,180,0.5);
+    }
+
+    @keyframes rotateGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 3px solid rgba(255,255,255,0.4);
+    }
+
+    /* التاج فوق الصورة */
+    .crown {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.8rem;
+      filter: drop-shadow(0 0 15px gold);
+      animation: bounceCrown 2s infinite;
+    }
+
+    @keyframes bounceCrown {
+      0%,100%{ transform: translateX(-50%) translateY(0); }
+      50%{ transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* الاسم */
+    .name {
+      font-family: 'El Messiri', 'Reem Kufi Fun', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffd700, #ffb6c1, #ff69b4, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0.5rem 0 0.3rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 30px rgba(255,192,203,0.8);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.4); }
+      100% { filter: brightness(1); }
+    }
+
+    /* وصف الجمال */
+    .beauty-quote {
+      font-size: 1.2rem;
+      color: #f8e3ea;
+      margin: 0.5rem 0 1.8rem;
+      font-weight: 300;
+      line-height: 1.8;
+      background: rgba(255,255,255,0.05);
+      padding: 0.8rem 1rem;
+      border-radius: 40px;
+      border-left: 4px solid #ff69b4;
+      border-right: 4px solid #ffd700;
+    }
+
+    .beauty-quote i {
+      color: #ffb6c1;
+      margin: 0 5px;
+    }
+
+    /* زر التليجرام */
+    .telegram-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(255,20,147,0.8), 0 10px 20px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      margin: 1rem 0 0.5rem;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .telegram-btn:hover {
+      background: linear-gradient(135deg, #ff1493, #c71585);
+      box-shadow: 0 0 50px #ff69b4, 0 15px 25px black;
+      transform: scale(1.05);
+    }
+
+    .telegram-btn i {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 5px white);
+    }
+
+    /* أيقونات صغيرة */
+    .sparkles {
+      font-size: 1.5rem;
+      margin: 0.8rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    /* حقوق */
+    .footer-note {
+      color: rgba(255,255,255,0.5);
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* responsive */
+    @media (max-width: 500px) {
+      .card {
+        padding: 2rem 1.5rem 2.5rem;
+      }
+      .name {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- الزخارف الخلفية ستضاف بالجافاسكريبت -->
+  <div class="stars-container" id="starsContainer"></div>
+
+  <div class="card">
+    <!-- التاج -->
+    <div class="image-frame">
+      <span class="crown">👑</span>
+      <!-- ⚠️ استبدل src برابط الصورة الحقيقي بعد رفعها -->
+      <img src="https://i.ibb.co/Lzty01tw/IMG-20260531-013737-532.jpg" alt="Sa belle photo " id="beautyImage">
+    </div>
+
+    <!-- الاسم (غيّره هنا) -->
+    <h1 class="name" id="Morgan Lane🍑">Morgan Lane🍑ا</h1>
+
+    <!-- عبارات عن الجمال -->
+    <div class="beauty-quote">
+      <span>✨ La beauté vole la vedette  ✨</span><br>
+      <span>🌹 Tu es plus belle que le monde entier  🌹</span>
+    </div>
+
+    <div class="sparkles">
+      <span>💖</span><span>🌟</span><span>💎</span><span>👸🏻</span><span>🦋</span>
+    </div>
+
+    <!-- رابط التليجرام -->
+    <a href="https://t.me/themorganlanexo" target="_blank" class="telegram-btn" id="telegramLink">
+      <span>✉️</span> Contactez-la  <span>💬</span>
+    </a>
+
+    <div class="footer-note">
+      Conçu spécialement pour la plus belle des créatures 
+    </div>
+  </div>
+
+  <script>
+    // ========= إعدادات المستخدم =========
+    const girlName = "Morgan Lane🍑";        // 🟢 غير الاسم
+    const telegramUsername = "@themorganlanexo";      // 🟢 ضع يوزر التليجرام بدون @
+    const imageUrl = "https://i.ibb.co/Lzty01tw/IMG-20260531-013737-532.jpg";
+
+    // تطبيق الإعدادات على الصفحة
+    document.getElementById('girlName').textContent = girlName;
+    document.getElementById('telegramLink').href = `https://t.me/${telegramUsername}`;
+    document.getElementById('beautyImage').src = imageUrl;
+    document.getElementById('beautyImage').alt = `صورة ${girlName}`;
+
+    // ========= إنشاء النجوم =========
+    const starsContainer = document.getElementById('starsContainer');
+    for (let i = 0; i < 90; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      const size = Math.random() * 4 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // ========= تساقط الورود =========
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('falling-petal');
+      const emojis = ['🌸', '🌺', '🌷', '💮', '🏵️', '💐', '🌹', '✨'];
+      petal.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = (Math.random() * 7 + 5) + 's';
+      petal.style.fontSize = (Math.random() * 20 + 14) + 'px';
+      document.body.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, 12000);
+    }
+
+    setInterval(createPetal, 600);
+    // إنشاء مجموعة أولية
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createPetal, i * 300);
+    }
+
+    // تأثير النقر على البطاقة
+    document.querySelector('.card').addEventListener('click', function(e) {
+      // موجة صغيرة
+      this.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 150);
+    });
+  </script>
+</body>
+</html>
